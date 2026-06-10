@@ -1,0 +1,2 @@
+# Remote gallery URLs (optional). Images are stored locally.
+# Add one URL per line to include extra photos.
