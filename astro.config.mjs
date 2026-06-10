@@ -63,7 +63,9 @@ export default defineConfig({
     site: siteConfig.site_url,
 
     base: "/",
-    trailingSlash: "always",
+    // Keystatic admin routes break with trailingSlash: "always" (see Thinkmill/keystatic#1042).
+    // Use "never" while the CMS is active in dev; keep "always" for static production builds.
+    trailingSlash: enableKeystatic ? "never" : "always",
 
     adapter,
 

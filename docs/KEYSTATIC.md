@@ -13,6 +13,8 @@ Open the admin UI at **http://127.0.0.1:4321/keystatic**
 
 Keystatic is enabled only during local development (`pnpm dev` / `pnpm cms`). Production builds (`pnpm build`) remain fully static and do not include the CMS routes.
 
+While the CMS is running, the site temporarily uses `trailingSlash: "never"` so `/keystatic` works correctly. Production builds still use `trailingSlash: "always"` for your blog URLs.
+
 ## What you can edit
 
 | Section | What it manages |
