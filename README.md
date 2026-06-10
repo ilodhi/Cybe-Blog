@@ -50,6 +50,12 @@ pnpm dev
 
 Edit the files under `src/config/` to customize the blog (site title, profile, sidebar, navbar, etc.). Write posts as Markdown/MDX files in `src/content/posts/`.
 
+### Content editor (Keystatic CMS)
+
+Run `pnpm dev` and open **http://127.0.0.1:4321/keystatic** to create and edit posts, pages, and tag/category presets through a web UI. Content is saved as Markdown files in the repo.
+
+See [docs/KEYSTATIC.md](docs/KEYSTATIC.md) for full usage.
+
 ## 🧞 Commands
 
 All commands are run from the project root:
