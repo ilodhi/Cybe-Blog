@@ -39,24 +39,77 @@ import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 
+import { mkdirSync, writeFileSync } from "node:fs";
 import react from "@astrojs/react";
-import keystatic from "@keystatic/astro";
+import node from "@astrojs/node";
 
 // Keystatic admin routes require SSR. Enable only during local dev so static builds still work.
 const enableKeystatic =
-	process.env.npm_lifecycle_event === "dev" ||
-	process.env.npm_lifecycle_event === "cms" ||
-	process.env.ENABLE_KEYSTATIC === "true";
+    process.env.npm_lifecycle_event === "dev" ||
+    process.env.npm_lifecycle_event === "cms" ||
+    process.env.ENABLE_KEYSTATIC === "true";
 
 if (process.env.NODE_ENV === "development") {
     setMaxListeners(20);
 }
 
-const adapter = process.env.CF_WORKERS
-    ? cloudflare({
-            prerenderEnvironment: "node",
-        })
-    : undefined;
+/** Vite + virtual config for Keystatic. Routes live in src/pages to avoid collisions. */
+function keystaticViteOnly() {
+    return {
+        name: "keystatic-vite-only",
+        hooks: {
+            "astro:config:setup": ({ updateConfig, config: astroCfg }) => {
+                updateConfig({
+                    server: astroCfg.server.host ? {} : { host: "127.0.0.1" },
+                    vite: {
+                        plugins: [
+                            {
+                                name: "keystatic-virtual-config",
+                                resolveId(id) {
+                                    if (id === "virtual:keystatic-config") {
+                                        return this.resolve("./keystatic.config", "./a");
+                                    }
+                                    return null;
+                                },
+                            },
+                        ],
+                        optimizeDeps: {
+                            entries: [
+                                "keystatic.config.*",
+                                ".astro/keystatic-imports.js",
+                            ],
+                            include: [
+                                "@keystatic/core",
+                                "@keystatic/core/ui",
+                                "@keystatic/astro/ui",
+                                "@keystatic/astro/api",
+                                "react",
+                                "react-dom",
+                            ],
+                        },
+                    },
+                });
+                const dotAstroDir = new URL("./.astro/", astroCfg.root);
+                mkdirSync(dotAstroDir, { recursive: true });
+                writeFileSync(
+                    new URL("keystatic-imports.js", dotAstroDir),
+                    `import "@keystatic/astro/ui";
+import "@keystatic/astro/api";
+import "@keystatic/core/ui";
+`,
+                );
+            },
+        },
+    };
+}
+
+const adapter = enableKeystatic
+    ? node({ mode: "standalone" })
+    : process.env.CF_WORKERS
+        ? cloudflare({
+                prerenderEnvironment: "node",
+            })
+        : undefined;
 
 // https://astro.build/config
 export default defineConfig({
@@ -106,10 +159,12 @@ export default defineConfig({
         resolveUrl: (url) => url,
         animateHistoryBrowsing: false,
         skipPopStateHandling: (event) => {
-            // 跳过锚点链接的处理，让浏览器原生处理
             return event.state?.url?.includes("#");
         },
-		}), icon({
+        ignoreVisit: (url) =>
+            String(url).includes("/keystatic") ||
+            String(url).includes("/api/keystatic"),
+        }), icon({
         include: {
             "material-symbols": ["*"],
             "fa7-brands": ["*"],
@@ -119,7 +174,7 @@ export default defineConfig({
             mdi: ["*"],
             mingcute: ["*"],
         },
-		}), expressiveCode({
+        }), expressiveCode({
         themes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],
         useDarkModeMediaQuery: false,
         themeCssSelector: (theme) => `[data-theme='${theme.name}']`,
@@ -181,7 +236,7 @@ export default defineConfig({
         frames: {
             showCopyToClipboardButton: true,
         },
-		}), svelte(), sitemap({
+        }), svelte(), sitemap({
         filter: (page) => {
             // 根据页面开关配置过滤sitemap
             const url = new URL(page);
@@ -205,7 +260,7 @@ export default defineConfig({
 
             return true;
         },
-		}), mdx(), ...(enableKeystatic ? [react(), keystatic()] : [])],
+		}), mdx(), ...(enableKeystatic ? [react(), keystaticViteOnly()] : [])],
     markdown: {
         processor: unified({
             remarkPlugins: [

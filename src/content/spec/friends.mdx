@@ -3,28 +3,12 @@ title: "Friends"
 description: "Growing together with great people"
 ---
 
-{/* This MDX file can be fully rewritten to your liking. The default layout is only a reference template; you can also use regular markdown syntax. */}
+import { friendsPageNotes, friendsSiteCard } from "@/config/friendsConfig";
 
-{/* ========== Site info ========= */}
+export const site = friendsSiteCard;
+export const notes = friendsPageNotes;
 
-export const site = {
-  name: "Firefly",
-  desc: "My journey to becoming a junior penetration tester.",
-  url: "https://firefly.cuteleaf.cn",
-  avatar: "https://avatars.githubusercontent.com/u/44914786?v=4&s=640",
-  email: "you@example.com",
-};
-
-{/* ========= Notes ========== */}
-
-export const notes = [
-  { title: "Reciprocity", content: "Please add this site to your links page first; once confirmed I'll add yours." },
-  { title: "Link maintenance", content: "Sites that stay unreachable for a long time or violate content rules will be removed." },
-  { title: "Content guidelines", content: "Content should be positive and must not contain anything illegal or inappropriate." },
-  { title: "Site requirements", content: "HTTPS support, mostly original content, reachable and regularly updated." },
-];
-
-{/* ============================= */}
+{/* Layout below uses site + notes from Keystatic (Friends settings). Edit them in /keystatic under Friends. */}
 
 <div class="not-prose my-4">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">

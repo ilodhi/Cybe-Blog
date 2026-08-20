@@ -1,0 +1,69 @@
+mode: banner
+switchable: true
+src:
+  desktop:
+    - assets/images/DesktopWallpaper/d1.avif
+    - assets/images/DesktopWallpaper/d2.avif
+    - assets/images/DesktopWallpaper/d3.avif
+    - assets/images/DesktopWallpaper/d4.avif
+    - assets/images/DesktopWallpaper/d5.avif
+    - assets/images/DesktopWallpaper/d6.avif
+  mobile:
+    - assets/images/MobileWallpaper/m1.avif
+    - assets/images/MobileWallpaper/m2.avif
+    - assets/images/MobileWallpaper/m3.avif
+    - assets/images/MobileWallpaper/m4.avif
+    - assets/images/MobileWallpaper/m5.avif
+    - assets/images/MobileWallpaper/m6.avif
+common:
+  dimOpacity: 0.2
+  homeText:
+    enable: true
+    switchable: true
+    title: Hack. Learn. Document.
+    titleSize: 3.8rem
+    subtitle:
+      - Reconnaissance is where every engagement begins.
+      - Enumeration turns noise into attack surface.
+      - Exploitation is proof, not guesswork.
+      - Privilege escalation is patience under pressure.
+      - Documentation is what separates pros from script kiddies.
+      - Every box rooted is a step toward junior pentester.
+    subtitleSize: 1.5rem
+    typewriter:
+      enable: true
+      speed: 100
+      deleteSpeed: 50
+      pauseTime: 2000
+  navbar:
+    transparentMode: semi
+    enableBlur: true
+    blur: 5
+  waves:
+    enable:
+      desktop: true
+      mobile: true
+    switchable: true
+  gradient:
+    enable:
+      desktop: true
+      mobile: true
+    height: 15vh
+    switchable: true
+banner:
+  position: 0% 20%
+  carousel:
+    enable: false
+    interval: 5000
+    switchable: false
+overlay:
+  switchable:
+    opacity: true
+    blur: true
+    cardOpacity: true
+  zIndex: -1
+  opacity: 0.8
+  blur: 10
+  cardOpacity: 0.5
+fullscreen:
+  position: center

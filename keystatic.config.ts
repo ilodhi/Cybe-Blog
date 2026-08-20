@@ -1,13 +1,19 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { buildSettingsSingletons } from "./keystatic/settings-schemas";
+
+const env =
+	typeof process !== "undefined" && process.env
+		? process.env
+		: (import.meta as { env?: Record<string, string | undefined> }).env || {};
 
 const storage =
-	process.env.KEYSTATIC_GITHUB_REPO &&
-	process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
-	process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
-	process.env.KEYSTATIC_SECRET
+	env.KEYSTATIC_GITHUB_REPO &&
+	env.KEYSTATIC_GITHUB_CLIENT_ID &&
+	env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+	env.KEYSTATIC_SECRET
 		? {
 				kind: "github" as const,
-				repo: process.env.KEYSTATIC_GITHUB_REPO as `${string}/${string}`,
+				repo: env.KEYSTATIC_GITHUB_REPO as `${string}/${string}`,
 			}
 		: { kind: "local" as const };
 
@@ -99,6 +105,7 @@ export default config({
 		}),
 	},
 	singletons: {
+		...buildSettingsSingletons(),
 		about: singleton({
 			label: "About Page",
 			path: "src/content/spec/about",

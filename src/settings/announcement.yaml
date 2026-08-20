@@ -1,0 +1,8 @@
+title: Announcement
+content: Welcome to my blog! I'm documenting my journey toward becoming a junior penetration tester.
+closable: true
+link:
+  enable: true
+  text: Learn more
+  url: /about/
+  external: false

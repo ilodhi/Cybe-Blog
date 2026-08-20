@@ -1,0 +1,46 @@
+page:
+  title: ""
+  description: ""
+  showCustomContent: true
+  showComment: true
+  randomizeSort: false
+links:
+  - title: Astro
+    imgurl: https://avatars.githubusercontent.com/u/44914786?v=4&s=640
+    desc: The web framework for content-driven websites.
+    siteurl: https://github.com/withastro/astro
+    tags:
+      - Framework
+    weight: 10
+    enabled: true
+  - title: OWASP
+    imgurl: https://avatars.githubusercontent.com/u/5658224?s=640
+    desc: Open Worldwide Application Security Project.
+    siteurl: https://owasp.org
+    tags:
+      - Security
+    weight: 9
+    enabled: true
+  - title: Hack The Box
+    imgurl: https://avatars.githubusercontent.com/u/13197983?s=640
+    desc: Hands-on cybersecurity training and hacking labs.
+    siteurl: https://www.hackthebox.com
+    tags:
+      - Labs
+    weight: 8
+    enabled: true
+siteCard:
+  name: Firefly
+  desc: My journey to becoming a junior penetration tester.
+  url: https://firefly.cuteleaf.cn
+  avatar: https://avatars.githubusercontent.com/u/44914786?v=4&s=640
+  email: you@example.com
+notes:
+  - title: Reciprocity
+    content: Please add this site to your links page first; once confirmed I'll add yours.
+  - title: Link maintenance
+    content: Sites that stay unreachable for a long time or violate content rules will be removed.
+  - title: Content guidelines
+    content: Content should be positive and must not contain anything illegal or inappropriate.
+  - title: Site requirements
+    content: HTTPS support, mostly original content, reachable and regularly updated.

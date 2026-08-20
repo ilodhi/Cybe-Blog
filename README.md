@@ -48,13 +48,11 @@ pnpm dev
 
 ### Configuration
 
-Edit the files under `src/config/` to customize the blog (site title, profile, sidebar, navbar, etc.). Write posts as Markdown/MDX files in `src/content/posts/`.
+Site settings live in **`src/settings/*.yaml`** and are edited through Keystatic at `/keystatic`. Legacy TypeScript loaders in `src/config/` read those files at build time.
 
-### Content editor (Keystatic CMS)
+Run `pnpm dev` and open **http://127.0.0.1:4321/keystatic** to manage posts, pages, and all site settings.
 
-Run `pnpm dev` and open **http://127.0.0.1:4321/keystatic** to create and edit posts, pages, and tag/category presets through a web UI. Content is saved as Markdown files in the repo.
-
-See [docs/KEYSTATIC.md](docs/KEYSTATIC.md) for full usage.
+See [docs/KEYSTATIC.md](docs/KEYSTATIC.md) for the full list of editable sections.
 
 ## 🧞 Commands
 

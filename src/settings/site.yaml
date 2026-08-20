@@ -1,0 +1,95 @@
+lang: en
+title: Firefly
+subtitle: My journey to becoming a junior penetration tester
+site_url: https://firefly.cuteleaf.cn
+description: A personal blog documenting my journey toward becoming a junior penetration tester — notes, write-ups, labs, and lessons learned along the way.
+keywords:
+  - penetration testing
+  - pentest
+  - cybersecurity
+  - ethical hacking
+  - infosec
+  - security blog
+  - junior pentester
+themeColor:
+  hue: 165
+  fixed: false
+  defaultMode: system
+pageWidth: 100
+card:
+  border: true
+  followTheme: false
+favicon:
+  - src: /favicon/favicon.ico
+navbar:
+  logo:
+    type: image
+    value: assets/images/logo.png
+    alt: Pentest Journey
+  title: Firefly
+  widthFull: false
+  menuAlign: center
+  followTheme: false
+  stickyNavbar: true
+siteStartDate: 2025-01-01
+timezone: Asia/Shanghai
+rehypeCallouts:
+  theme: github
+showLastModified: true
+outdatedThreshold: 30
+sharePoster: true
+generateOgImages: false
+bangumi:
+  userId: "1143164"
+  mode: dynamic
+  apiUrl: https://api.bangumi.one
+  subjectBaseUrl: https://bangumi.one/subject/
+  categoryOrder:
+    - anime
+    - book
+    - music
+    - game
+pages:
+  friends: true
+  sponsor: true
+  guestbook: true
+  bangumi: true
+  gallery: true
+categoryBar: true
+postListLayout:
+  defaultMode: list
+  mobileDefaultMode: list
+  showTags: true
+  descriptionLines: 2
+  allowSwitch: true
+  grid:
+    masonry: false
+    columnWidth: 320
+pagination:
+  postsPerPage: 10
+analytics:
+  googleAnalyticsId: ""
+  microsoftClarityId: ""
+  umamiAnalytics:
+    websiteId: ""
+    scriptUrl: https://cloud.umami.is/script.js
+    replaysScriptUrl: https://cloud.umami.is/recorder.js
+    trackOutboundLinks: true
+    collectWebVitals: false
+    replays:
+      enabled: false
+      sampleRate: 0.15
+      maskLevel: moderate
+      maxDuration: 300000
+      blockSelector: ""
+  la51Analytics:
+    Id: ""
+    sdkUrl: ""
+    ck: ""
+    autoTrack: false
+    hashMode: false
+    screenRecord: true
+imageOptimization:
+  formats: webp
+  quality: 85
+  noReferrerDomains: []

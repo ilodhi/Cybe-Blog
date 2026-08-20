@@ -3,9 +3,9 @@
   "type": "module",
   "version": "6.11.0",
   "scripts": {
-    "dev": "astro dev",
-    "cms": "astro dev",
-    "start": "astro dev",
+    "dev": "astro dev --port 4321 --host 127.0.0.1",
+    "cms": "astro dev --port 4321 --host 127.0.0.1",
+    "start": "astro dev --port 4321 --host 127.0.0.1",
     "check": "astro check",
     "build": "node scripts/generate-icons.js && npx tsx scripts/generate-lqips.ts && astro build && pagefind --site dist",
     "preview": "astro preview",
@@ -25,6 +25,7 @@
     "@astrojs/markdown-remark": "^7.2.0",
     "@astrojs/markdown-satteri": "^0.2.2",
     "@astrojs/mdx": "^6.0.2",
+    "@astrojs/node": "^10.1.4",
     "@astrojs/react": "^5.0.7",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
@@ -80,7 +81,8 @@
     "svelte": "^5.55.9",
     "typescript": "^5.9.2",
     "unist-util-visit": "^5.1.0",
-    "wrangler": "^4.98.0"
+    "wrangler": "^4.98.0",
+    "yaml": "^2.9.0"
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.9",

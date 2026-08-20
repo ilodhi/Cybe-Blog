@@ -1,0 +1,20 @@
+title: ""
+description: ""
+usage: Your support helps cover server costs, lab subscriptions, and certifications, and keeps me creating content.
+showSponsorsList: true
+showComment: true
+showButtonInPost: true
+methods:
+  - name: Ko-fi
+    icon: simple-icons:kofi
+    qrCode: ""
+    link: https://ko-fi.com/
+    description: Buy me a coffee on Ko-fi
+    enabled: true
+  - name: GitHub Sponsors
+    icon: fa7-brands:github
+    qrCode: ""
+    link: https://github.com/sponsors/
+    description: Support me on GitHub Sponsors
+    enabled: true
+sponsors: []

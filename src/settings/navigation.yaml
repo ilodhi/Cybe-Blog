@@ -1,0 +1,53 @@
+search:
+  method: 0
+links:
+  - name: Home
+    url: /
+    icon: material-symbols:home
+  - name: Posts
+    url: /post/
+    icon: material-symbols:article-rounded
+    children:
+      - name: Archive
+        url: /archive/
+        icon: material-symbols:archive
+      - name: Categories
+        url: /categories/
+        icon: material-symbols:folder-open-rounded
+      - name: Tags
+        url: /tags/
+        icon: material-symbols:tag-rounded
+  - name: Friends
+    url: /friends/
+    icon: material-symbols:group
+  - name: Guestbook
+    url: /guestbook/
+    icon: material-symbols:chat
+  - name: Me
+    url: /my/
+    icon: material-symbols:person
+    children:
+      - name: Gallery
+        url: /gallery/
+        icon: material-symbols:photo-library
+      - name: Bangumi
+        url: /bangumi/
+        icon: material-symbols:movie
+  - name: About
+    url: /content/
+    icon: material-symbols:info
+    children:
+      - name: Sponsor
+        url: /sponsor/
+        icon: material-symbols:favorite
+      - name: About
+        url: /about/
+        icon: material-symbols:person
+  - name: Links
+    url: /links/
+    icon: material-symbols:link
+    children:
+      - name: GitHub
+        url: https://github.com/CuteLeaf/Firefly
+        external: true
+        icon: fa7-brands:github

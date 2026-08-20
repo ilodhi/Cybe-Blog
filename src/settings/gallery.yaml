@@ -1,0 +1,21 @@
+albums:
+  - id: cyber-labs
+    name: Cyber Labs
+    description: Screenshots and visuals from security labs, practice environments, and study sessions.
+    location: Home lab
+    date: 2026-01-01
+    tags:
+      - labs
+      - cybersecurity
+      - pentest
+  - id: encrypted-test
+    name: Encrypted Album Example
+    description: A password-protected album example. Enter the correct password to view its contents.
+    location: Ops notes
+    date: 2026-02-01
+    tags:
+      - encrypted
+      - example
+    password: "123456"
+    passwordHint: "Example password: 123456"
+columnWidth: 240

@@ -1,0 +1,42 @@
+---
+export const prerender = false;
+
+import { KeystaticApp } from "@/components/KeystaticApp";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Keystatic</title>
+  </head>
+  <body style="margin:0;background:#fff;min-height:100vh;">
+    <p id="keystatic-loading" style="font-family:system-ui,sans-serif;padding:24px;color:#444;">
+      Loading Keystatic…
+    </p>
+    <KeystaticApp client:only="react" />
+    <script is:inline>
+      window.addEventListener("astro:hydrate", () => {
+        document.getElementById("keystatic-loading")?.remove();
+      });
+      window.addEventListener("astro:hydration-error", (event) => {
+        const el = document.getElementById("keystatic-loading");
+        if (!el) return;
+        el.style.color = "#b91c1c";
+        el.textContent =
+          "Keystatic failed to load. Open the browser console (F12) for the error.\n" +
+          (event.detail?.error?.message || "");
+      });
+      setTimeout(() => {
+        const el = document.getElementById("keystatic-loading");
+        if (el && el.isConnected) {
+          el.style.color = "#b91c1c";
+          el.textContent =
+            "Keystatic is still loading or failed silently. Hard-refresh (Ctrl+Shift+R) and check the console (F12).";
+        }
+      }, 8000);
+    </script>
+  </body>
+</html>

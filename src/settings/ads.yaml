@@ -1,0 +1,25 @@
+ad1:
+  image:
+    src: assets/images/cover.avif
+    alt: Ad banner
+    link: "#"
+    external: true
+  closable: true
+  displayCount: -1
+  padding:
+    all: "0"
+ad2:
+  title: Support the blog
+  content: If this site helps you, consider supporting the work — it keeps new posts and labs coming.
+  image:
+    src: assets/images/cover.avif
+    alt: Support the blog
+    link: about/
+    external: false
+  link:
+    text: Learn more
+    url: about/
+    external: false
+  closable: true
+  displayCount: -1
+  padding: {}

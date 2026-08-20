@@ -1,8 +1,8 @@
 import type { FooterConfig } from "../types/config";
+import { loadYamlConfig } from "../utils/load-yaml-config";
 
-export const footerConfig: FooterConfig = {
-	// 是否启用Footer HTML注入功能
-	enable: false,
-};
+type FooterYaml = FooterConfig & { customHtml?: string };
 
-// 直接编辑 config/FooterConfig.html 文件来添加备案号等自定义内容
+export const footerConfig = loadYamlConfig<FooterYaml>("footer");
+
+export type { FooterYaml };
